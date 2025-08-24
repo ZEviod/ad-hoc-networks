@@ -1,0 +1,47 @@
+# MACAW Protocol Flowchart
+
+1. Station wants to send data
+2. Sense channel (Idle/Busy)?
+   - If Idle: Send RTS (Request To Send)
+   - If Busy: Wait (Backoff)
+3. Wait for CTS (Clear To Send)
+   - If CTS received: Send DATA
+   - If not: Backoff and retry
+4. Wait for ACK (Acknowledgement)
+   - If ACK received: Success
+   - If not: Backoff and retry
+5. If collision detected at any step: Backoff and retry
+
+[Flowchart Steps]
+
+START
+  |
+  v
+Sense Channel
+  |
+  |-----[Idle]--> Send RTS
+  |                   |
+  |                   v
+  |              Wait for CTS
+  |                   |
+  |            |------|------|
+  |            v             v
+  |         [CTS]         [No CTS]
+  |           |               |
+  |           v               v
+  |        Send DATA      Backoff
+  |           |
+  |           v
+  |       Wait for ACK
+  |           |
+  |      |----|----|
+  |      v         v
+  |    [ACK]   [No ACK]
+  |      |         |
+  |      v         v
+  |    Success  Backoff
+  |   
+  |-----[Busy]--> Backoff
+  |
+  v
+END
