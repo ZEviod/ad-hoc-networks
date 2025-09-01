@@ -1,0 +1,54 @@
+Flow chart of DSR algorithm with optimisation at suitable stages.
+
+Flow chart of DSR algorithm with optimisation at suitable stages.
+
+---
+
+DSR (Dynamic Source Routing) Algorithm Flow Chart:
+
+1. Route Discovery Initiation
+	|
+	v
+2. Check Route Cache for Existing Route
+	|-- Yes --> Use Cached Route (Optimisation: Reduces route discovery overhead)
+	|-- No --> Broadcast Route Request (RREQ)
+	|
+	v
+3. Intermediate Node Receives RREQ
+	|-- If Node is Destination --> Send Route Reply (RREP)
+	|-- If Node has Route to Destination in Cache --> Send RREP (Optimisation: Reduces latency)
+	|-- Else --> Forward RREQ
+	|
+	v
+4. Destination Receives RREQ
+	|
+	v
+5. Send RREP Back to Source
+	|
+	v
+6. Source Receives RREP, Stores Route in Cache
+	|
+	v
+7. Data Transmission Using Discovered Route
+	|
+	v
+8. Route Maintenance
+	|-- If Link Break Detected --> Send Route Error (RERR), Remove Broken Route from Cache
+	|-- Optimisation: Local Repair (Intermediate node attempts to repair route before notifying source)
+
+---
+
+Optimisations at Suitable Stages:
+- Route Caching: Nodes cache discovered routes to reduce future route discoveries.
+- Reply from Intermediate Nodes: If an intermediate node knows a route, it replies directly, reducing latency.
+- Local Repair: When a link break is detected, intermediate nodes attempt local repair before sending RERR to source.
+- Expiring Stale Routes: Periodically remove outdated routes from cache to maintain accuracy.
+
+---
+
+Algorithm Details:
+- DSR is an on-demand routing protocol for ad hoc networks.
+- Utilises source routing and route caching for efficiency.
+- Reduces control overhead by optimising route discovery and maintenance.
+
+Refer to README.md for code and simulation details.

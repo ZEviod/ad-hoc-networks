@@ -1,0 +1,10 @@
+This folder contains files and subfolders related to the flow chart of the DSR algorithm with optimisations at suitable stages.
+
+- DSR_flowchart.txt: Textual description of the DSR algorithm flow chart and optimisations.
+- README.md: Overview and instructions.
+- basic/
+    - cpp/dsr_basic.cpp: Contains simple, detailed, and optimised DSR algorithm simulations in C++.
+    - python/dsr_simulation.py: Contains simple, detailed, and optimised DSR algorithm simulations in Python.
+- modified/
+    - cpp/modified_dsr.cpp: Contains fully optimised DSR algorithm simulation in C++ (route caching, intermediate node reply, local repair).
+    - python/modified_dsr.py: Contains fully optimised DSR algorithm simulation in Python (route caching, intermediate node reply, local repair).
